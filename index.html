@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e172a">
+  <meta name="description" content="Vetrivel A’s engineering portfolio, featuring embedded systems, IoT, full-stack web development and sales analytics projects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vetrivel A — Engineering Portfolio">
+  <meta property="og:description" content="Explore Vetrivel’s projects in embedded systems, IoT, and full-stack web development.">
+  <meta property="og:url" content="https://vetriofficial.github.io/">
+  <meta property="og:image" content="https://vetriofficial.github.io/portfolio-preview.png?theme=blue">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vetrivel A’s engineering portfolio with an illustration of his solar tracker.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Vetrivel A — Engineering Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0e172a;
+      --panel: #17233b;
+      --light: #f3f7ff;
+      --soft: #b9c9e0;
+      --line: #334868;
+      --accent: #a9e9ff;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.4rem; }
+    body { margin: 0; color: var(--light); background: var(--ink); font: 1rem/1.6 var(--sans); }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(72rem, calc(100% - 5rem)); margin-inline: auto; }
+    .skip { position: fixed; z-index: 5; left: 1rem; top: 1rem; transform: translateY(-180%); background: var(--accent); color: var(--ink); padding: .65rem 1rem; }
+    .skip:focus { transform: none; }
+    .top { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--ink); }
+    .top .wrap, .foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+    .top .wrap { min-height: 4.4rem; }
+    .brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .logo { display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--ink); background: var(--accent); font: 700 .77rem/1 var(--mono); }
+    nav { display: flex; justify-content: flex-end; gap: .15rem 1.75rem; flex-wrap: wrap; }
+    nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .94rem; color: var(--soft); text-decoration: none; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: 1.16fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5.25rem); padding-block: clamp(3.5rem, 8vw, 7rem); }
+    .eyebrow { color: var(--accent); font: 700 .875rem/1.6 var(--mono); letter-spacing: .045em; }
+    h1 { margin: .45rem 0 .25rem; font-size: clamp(3.5rem, 7.75vw, 7.25rem); line-height: .99; letter-spacing: -.08em; }
+    .specialty { margin: 1.15rem 0 .85rem; color: var(--light); font-size: clamp(1.12rem, 2.5vw, 1.5rem); font-weight: 650; line-height: 1.35; }
+    .intro { color: var(--soft); max-width: 34rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.65rem; }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 3rem; padding: .6rem 1.15rem; border: 1px solid #627898; color: var(--light); border-radius: .35rem; text-decoration: none; font-weight: 700; }
+    .button:hover { background: #263e5e; }
+    .button.primary { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+    .button.primary:hover { background: #d7f5ff; border-color: #d7f5ff; }
+    .primary:focus-visible { outline-color: var(--accent); }
+    .board { margin: 0; border: 1px solid #425f85; border-radius: .65rem; background: #132440; overflow: hidden; }
+    .board figcaption { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border-bottom: 1px solid #425f85; color: #e1eeff; font: 600 .875rem/1.4 var(--mono); }
+    .board figcaption::before { content: ""; width: .75rem; height: .75rem; background: var(--accent); border-radius: .15rem; }
+    .drawing, .project-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      background-image: linear-gradient(#9dcbff1a 1px, transparent 1px), linear-gradient(90deg, #9dcbff1a 1px, transparent 1px);
+      background-size: 1.4rem 1.4rem;
+    }
+    .drawing { aspect-ratio: 1.45; }
+    .orbit { position: absolute; width: 69%; aspect-ratio: 1; border: 1px solid #668fc0; border-radius: 50%; transform: scaleY(.62) rotate(-16deg); }
+    .orbit::after { content: ""; position: absolute; width: 83%; height: 83%; inset: 8.5%; border: 1px dashed #547aa8; border-radius: inherit; }
+    .sun { position: absolute; width: 7.5%; aspect-ratio: 1; top: 24%; left: 70%; border-radius: 50%; background: var(--accent); box-shadow: 0 0 2rem #9ae3ff75; }
+    .solar { width: 38%; aspect-ratio: 1.55; border: 3px solid #9ed7fa; background-color: #244b78; background-image: linear-gradient(90deg,#8cc5eb 1px,transparent 1px),linear-gradient(#8cc5eb 1px,transparent 1px),linear-gradient(145deg,#467aa9,#1b365b); background-size: 25% 100%,100% 33.333%,100% 100%; transform: skewY(-14deg) rotate(-12deg); border-radius: .2rem; box-shadow: .35rem .5rem 0 #0a182d; }
+    .stand { position: absolute; width: 20%; height: 25%; top: 54%; left: 40%; border-bottom: 2px solid #7fb4dd; z-index: -1; }
+    .stand::before { content: ""; display: block; height: 100%; width: .4rem; margin: auto; background: #7fb4dd; }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 0; list-style: none; border-top: 1px solid #425f85; }
+    .flow li { padding: .7rem .35rem; color: #cfdef4; text-align: center; font: .875rem/1.4 var(--mono); }
+    .flow li + li { border-left: 1px solid #425f85; }
+    .section { padding-block: clamp(3.4rem, 7vw, 6rem); }
+    .work { color-scheme: light; background: #e8f0fb; color: #172947; }
+    h2 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.06; letter-spacing: -.064em; }
+    .section-intro { margin-top: .7rem; }
+    .work .section-intro { color: #465a76; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); align-items: stretch; gap: 1rem; margin-top: 1.75rem; }
+    .card { display: flex; flex-direction: column; min-width: 0; border: 1px solid #bdcde4; border-radius: .55rem; background: #fcfdff; overflow: hidden; }
+    .project-art { min-height: 8.5rem; aspect-ratio: 2.33; background-color: #192b4a; }
+    .project-art .solar { width: 29%; }
+    .project-art .sun { top: 21%; left: 65%; width: 5%; }
+    .project-art .orbit { width: 50%; }
+    .project-art.wearable { background-color: #231f42; }
+    .watch { width: 3.35rem; height: 3.65rem; display: grid; place-items: center; position: relative; background: #181831; border: 2px solid #d4cbfa; border-radius: .65rem; box-shadow: 0 0 0 .27rem #5e5683; }
+    .watch::before { content: ""; position: absolute; z-index: -1; width: 2rem; height: 6.35rem; background: repeating-linear-gradient(#5b5680 0 3px,#464065 3px 6px); border-radius: .32rem; }
+    .pulse { width: 78%; height: 45%; background: #a9e9ff; clip-path: polygon(0 60%,25% 60%,38% 32%,53% 73%,68% 8%,79% 60%,100% 60%,100% 70%,74% 70%,68% 34%,54% 95%,37% 49%,29% 70%,0 70%); }
+    .project-art.web { background-color: #1d344e; }
+    .project-art.stocktrack-art { background-color: #193a39; }
+    .stocktrack-art .browser-art { background-color: #285450; border-color: #a4daca; box-shadow: .38rem .4rem #102c2b; }
+    .stocktrack-art .browser-art i { background: #8ed9bb; }
+    .stocktrack-art .browser-art i:nth-child(1) { height: 32%; }
+    .stocktrack-art .browser-art i:nth-child(2) { height: 48%; }
+    .stocktrack-art .browser-art i:nth-child(3) { height: 66%; }
+    .browser-art { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: .25rem; position: relative; width: 44%; height: 58%; padding: 0 .45rem .5rem; border: 2px solid #a8cde8; border-radius: .35rem; background: #284967; box-shadow: .38rem .4rem #11243b; }
+    .browser-art::before { content: ""; position: absolute; inset: .95rem 0 auto; border-top: 1px solid #a8cde8; }
+    .browser-art::after { content: ""; position: absolute; top: .32rem; left: .45rem; width: .3rem; height: .3rem; border-radius: 50%; background: var(--accent); box-shadow: .5rem 0 #829fbd, 1rem 0 #829fbd; }
+    .browser-art i { height: 64%; border-radius: .14rem; background: linear-gradient(#a4cee7 57%, #6586ac 57%); }
+    .card-content { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(1rem, 2.1vw, 1.5rem); }
+    .kind { color: #315782; font: 700 .875rem/1.5 var(--mono); }
+    h3 { line-height: 1.22; letter-spacing: -.025em; }
+    .card h3 { margin: .55rem 0 .65rem; font-size: 1.38rem; }
+    .card p:not(.kind) { color: #3d516c; }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: 1rem 0; list-style: none; }
+    .tags li { padding: .19rem .48rem; border: 1px solid #c6d9ef; border-radius: .25rem; background: #eaf3ff; color: #2a4b70; font-size: .875rem; }
+    .project-source { display: inline-flex; align-items: center; min-height: 2.75rem; margin: -.25rem 0 .55rem; color: #254f83; font-weight: 700; }
+    .project-source:hover { color: #102b50; }
+    details { width: 100%; margin-top: auto; border-top: 1px solid #d5e1f1; color: #314a6a; }
+    summary { display: list-item; padding: .78rem .1rem .15rem; min-height: 2.75rem; font-weight: 700; cursor: pointer; }
+    summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+    summary:focus-visible { outline: 2px solid #2c578a; outline-offset: 3px; }
+    details ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+    details li + li { margin-top: .3rem; }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); }
+    .about p { color: var(--soft); }
+    .about h3 { margin-bottom: .55rem; color: var(--light); font-size: 1.22rem; }
+    .about .section-intro { max-width: 29rem; }
+    .background { display: grid; gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+    .skill-list { margin: 0; display: grid; gap: .5rem; }
+    .skill-list div { display: grid; grid-template-columns: 7.1rem 1fr; gap: .75rem; }
+    dt { color: var(--accent); font-weight: 650; }
+    dd { margin: 0; color: var(--soft); }
+    .education strong { color: var(--light); }
+    .courses { margin: 0; padding-left: 1.15rem; color: var(--soft); }
+    .skills { border-block: 1px solid #3a5679; background: #162743; }
+    .skills .wrap { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(2rem, 6vw, 5rem); }
+    .skills .section-intro { color: var(--soft); max-width: 24rem; }
+    .progress-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #435e83; }
+    .progress-list li { padding: 1.1rem 0; border-bottom: 1px solid #435e83; }
+    .progress-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .9rem; }
+    .progress-head h3 { font-size: 1.17rem; }
+    .milestone { color: var(--accent); font: 600 .875rem/1.45 var(--mono); }
+    .progress-list p { margin-top: .45rem; color: var(--soft); }
+    .progress-list a:hover { color: var(--accent); }
+    .segments { display: grid; grid-template-columns: repeat(2, 1fr); gap: .35rem; margin-top: .7rem; }
+    .segments span { height: .3rem; background: #3d5376; border-radius: 1rem; overflow: hidden; }
+    .segments span::after { content: ""; display: block; height: 100%; background: var(--accent); border-radius: inherit; transform-origin: left; }
+    .coursework .segments span:last-child::after { content: none; }
+    .contact { padding-block: clamp(2.6rem, 6vw, 4.7rem); background: var(--accent); color: var(--ink); color-scheme: light; }
+    .contact .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.4rem 2rem; }
+    .contact p { margin-top: .6rem; }
+    .contact .button { border-color: #29455f; color: var(--ink); }
+    .contact .button:hover { background: #8fdcf7; }
+    .contact .button.primary { background: var(--ink); color: var(--light); }
+    .contact .button.primary:hover { background: #213a5c; }
+    .contact .primary:focus-visible { outline-color: var(--ink); }
+    .contact .actions { margin: 0; }
+    .contact a { overflow-wrap: anywhere; }
+    .foot .wrap { min-height: 4.4rem; color: var(--soft); font-size: .94rem; flex-wrap: wrap; padding-block: .7rem; }
+    article[id] { scroll-margin-top: 1.5rem; }
+    article:target { outline: 2px solid #426e9f; outline-offset: 3px; }
+    @media (hover: hover) {
+      .card:hover { border-color: #7f9cbd; box-shadow: 0 .7rem 1.65rem #17294719; }
+      .board:hover { border-color: #86b3dd; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy, .board { animation: enter .65s ease-out both; }
+      .board { animation-delay: .13s; }
+      .drawing .solar { animation: track-light 1.65s .38s ease-in-out both; }
+      .drawing .sun { animation: move-light 1.65s .38s ease-in-out both; }
+      .button, .card, .board { transition: translate .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+      details[open] ul { animation: enter .25s ease-out both; }
+      .in-view { animation: enter .48s ease-out both; }
+      .progress-list.in-view .segments span::after { animation: fill-segment .5s ease-out both; }
+      .progress-list.in-view .segments span + span::after { animation-delay: .19s; }
+      @media (hover: hover) {
+        .button:hover, .card:hover { translate: 0 -.2rem; }
+      }
+    }
+    @keyframes enter {
+      from { opacity: .72; transform: translateY(.65rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes track-light {
+      from { transform: skewY(-14deg) rotate(-28deg); }
+      to { transform: skewY(-14deg) rotate(-12deg); }
+    }
+    @keyframes move-light {
+      from { transform: translate(-220%, -30%); }
+      to { transform: translate(0, 0); }
+    }
+    @keyframes fill-segment {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    @media (max-width: 56rem) {
+      .wrap { width: calc(100% - 3rem); }
+      .hero { gap: 2rem; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 40rem) {
+      html { scroll-padding-top: 7rem; }
+      .wrap { width: calc(100% - 2rem); }
+      .hero, .about, .cards, .skills .wrap { grid-template-columns: 1fr; }
+      .top .wrap { flex-wrap: wrap; gap: .15rem 1rem; padding-block: .5rem; }
+      nav { gap: .05rem .85rem; justify-content: flex-start; }
+      .hero { padding-block: 2.7rem 3rem; }
+      .board { max-width: 28rem; }
+      .project-art { max-height: 10rem; }
+    }
+    @media (max-width: 30rem) { nav { width: 100%; justify-content: space-between; } }
+    @media (max-height: 30rem) {
+      html { scroll-padding-top: 0; }
+      .top { position: static; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true">VA</span> Vetrivel A</a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="hero-copy">
+        <p class="eyebrow">Electronics &amp; Communication Engineering</p>
+        <h1 id="name">Vetrivel A</h1>
+        <p class="specialty">Embedded systems, IoT &amp; web development</p>
+        <p class="intro">I build projects that connect hardware and software, from sensor-driven prototypes to Django applications for food ordering, inventory and sales analytics.</p>
+        <div class="actions">
+          <a class="button primary" href="Vetrivel-A-Resume.pdf?v=4" download="Vetrivel-A-Resume.pdf">Download Resume</a>
+          <a class="button" href="#projects">Explore my projects</a>
+          <a class="button" href="https://github.com/vetriofficial">GitHub profile</a>
+        </div>
+      </div>
+      <figure class="board">
+        <figcaption>Inside the solar tracker</figcaption>
+        <div class="drawing" aria-hidden="true">
+          <div class="orbit"></div><div class="sun"></div><div class="stand"></div><div class="solar"></div>
+        </div>
+        <ol class="flow" aria-label="Solar tracker workflow">
+          <li>Sense light</li><li>Adjust angle</li><li>Monitor remotely</li>
+        </ol>
+      </figure>
+    </section>
+    <section class="section work" id="projects" aria-labelledby="projects-heading">
+      <div class="wrap">
+        <h2 id="projects-heading">Selected projects</h2>
+        <p class="section-intro">Two sensor-driven prototypes and two full-stack applications for ordering and inventory.</p>
+        <div class="cards">
+          <article class="card" id="solar-tracker" data-reveal>
+            <div class="project-art" aria-hidden="true"><div class="orbit"></div><div class="sun"></div><div class="solar"></div></div>
+            <div class="card-content">
+              <p class="kind">Renewable energy · Embedded IoT</p>
+              <h3>IoT-Enabled Solar Tracker</h3>
+              <p>An automated mount that uses light readings to angle a solar panel toward the sun.</p>
+              <ul class="tags" aria-label="Technologies"><li>Arduino</li><li>LDR sensors</li><li>Servo motor</li></ul>
+              <details>
+                <summary>How it works</summary>
+                <ul>
+                  <li>Uses light-dependent resistors to measure sunlight intensity.</li>
+                  <li>Uses a servo motor to adjust the panel angle as the sun moves.</li>
+                  <li>Sends data for real-time monitoring and performance analysis.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article class="card" id="heat-alert" data-reveal>
+            <div class="project-art wearable" aria-hidden="true"><div class="watch"><div class="pulse"></div></div></div>
+            <div class="card-content">
+              <p class="kind">Wearable sensing · IoT</p>
+              <h3>Heat Stroke Alert Prototype</h3>
+              <p>A wearable prototype that combines body and environmental readings to flag potential heat stress.</p>
+              <ul class="tags" aria-label="Technologies"><li>Arduino / ESP32</li><li>Temperature</li><li>Heart rate</li><li>Humidity</li></ul>
+              <details>
+                <summary>What it monitors</summary>
+                <ul>
+                  <li>Tracks body temperature and heart rate alongside air temperature and humidity.</li>
+                  <li>Designed to alert users when readings indicate possible heat stress.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article class="card" id="foodhub" data-reveal>
+            <div class="project-art web" aria-hidden="true"><div class="browser-art"><i></i><i></i><i></i></div></div>
+            <div class="card-content">
+              <p class="kind">Full-stack web application</p>
+              <h3>FoodHub</h3>
+              <p>A food ordering app with menu search, category filters, checkout, and order tracking.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>MySQL</li><li>ReportLab</li></ul>
+              <a class="project-source" href="https://github.com/vetriofficial/FoodHub">View FoodHub on GitHub</a>
+              <details>
+                <summary>What I built</summary>
+                <ul>
+                  <li>Accounts, wishlists, reviews, and order history for customers.</li>
+                  <li>An admin dashboard for menu items, users, orders, and revenue.</li>
+                  <li>Downloadable PDF invoices and email notifications.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+
+          <article class="card" id="stocktrack-pro" data-reveal>
+            <div class="project-art stocktrack-art" aria-hidden="true"><div class="browser-art"><i></i><i></i><i></i></div></div>
+            <div class="card-content">
+              <p class="kind">Full-stack web application &amp; analytics</p>
+              <h3>StockTrack Pro</h3>
+              <p>Inventory and sales management for retail teams, with automatic stock updates, live SKU search, low-stock alerts and a responsive dashboard.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Django</li><li>MariaDB</li><li>Chart.js</li><li>Pandas</li><li>Scikit-learn</li></ul>
+              <a class="project-source" href="https://github.com/vetriofficial/Stock-Track">View StockTrack Pro on GitHub</a>
+              <details>
+                <summary>What I built</summary>
+                <ul>
+                  <li>Role-based access for administrators, managers and employees, plus product, purchase and checkout workflows.</li>
+                  <li>Transactional stock adjustments and movement history, PDF invoices and Excel reports.</li>
+                  <li>Gross profit analytics and a sales forecast that compares Ridge regression with a seven-day average.</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section skills" id="skills" aria-labelledby="skills-heading">
+      <div class="wrap">
+        <div>
+          <h2 id="skills-heading">Skill progress</h2>
+          <p class="section-intro">See what I’ve studied and where I’ve put it into practice.</p>
+        </div>
+        <ul class="progress-list" data-reveal>
+          <li>
+            <div class="progress-head"><h3>Embedded systems &amp; IoT</h3><span class="milestone">Applied in projects</span></div>
+            <div class="segments" aria-hidden="true"><span></span><span></span></div>
+            <p>Used Arduino, sensors, and IoT monitoring in the <a href="#solar-tracker">solar tracker</a> and <a href="#heat-alert">heat alert prototype</a>.</p>
+          </li>
+          <li>
+            <div class="progress-head"><h3>Full-stack development</h3><span class="milestone">Applied in projects</span></div>
+            <div class="segments" aria-hidden="true"><span></span><span></span></div>
+            <p>Built <a href="#foodhub">FoodHub</a> and <a href="#stocktrack-pro">StockTrack Pro</a> with Python, Django, relational databases, HTML, CSS and JavaScript.</p>
+          </li>
+          <li class="coursework">
+            <div class="progress-head"><h3>Cloud computing</h3><span class="milestone">Coursework completed</span></div>
+            <div class="segments" aria-hidden="true"><span></span><span></span></div>
+            <p>Completed the NPTEL Cloud Computing course.</p>
+          </li>
+          <li class="coursework">
+            <div class="progress-head"><h3>Industry 4.0</h3><span class="milestone">Coursework completed</span></div>
+            <div class="segments" aria-hidden="true"><span></span><span></span></div>
+            <p>Completed the NPTEL introductory course on Industry 4.0.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="section about wrap" id="about" aria-labelledby="about-heading">
+      <div>
+        <h2 id="about-heading">About me</h2>
+        <p class="section-intro">My background is in Electronics and Communication Engineering. I’m interested in roles that let me develop my skills in embedded systems, IoT, or software engineering.</p>
+      </div>
+      <div class="background">
+        <div>
+          <h3>Technical skills</h3>
+          <dl class="skill-list">
+            <div><dt>Programming</dt><dd>Python, Java, JavaScript</dd></div>
+            <div><dt>Web technologies</dt><dd>HTML, CSS, Bootstrap</dd></div>
+            <div><dt>Frameworks</dt><dd>Django, Flask</dd></div>
+            <div><dt>Databases</dt><dd>MySQL, MariaDB, SQLite</dd></div>
+            <div><dt>Analytics &amp; ML</dt><dd>Pandas, Scikit-learn, Chart.js</dd></div>
+            <div><dt>Reporting</dt><dd>ReportLab, OpenPyXL</dd></div>
+            <div><dt>Developer tools</dt><dd>Git, GitHub, VS Code, XAMPP</dd></div>
+            <div><dt>Development</dt><dd>CRUD operations, role-based authentication, database integration, unit testing</dd></div>
+            <div><dt>Hardware</dt><dd>Arduino, ESP32, sensors, digital electronics, circuit design</dd></div>
+          </dl>
+        </div>
+        <div class="education">
+          <h3>Education</h3>
+          <p><strong>B.E. Electronics and Communication Engineering</strong><br>Sethu Institute of Technology, Virudhunagar<br>2022–2026 · CGPA 7.32</p>
+        </div>
+        <div>
+          <h3>Certifications &amp; coursework</h3>
+          <ul class="courses">
+            <li>NPTEL courses in IoT, Industry 4.0, and Cloud Computing</li>
+            <li>Course completion in introductory programming</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div>
+          <h2 id="contact-heading">Get in touch</h2>
+          <p>Have an engineering role or a project in mind?</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="mailto:vetriofficial11@gmail.com">vetriofficial11@gmail.com</a>
+          <a class="button" href="https://github.com/vetriofficial">View GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap"><p>Vetrivel A</p></div>
+  </footer>
+  <script>
+    if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        }
+      }, { threshold: 0.15 });
+      document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    }
+  </script>
+</body>
+</html>
